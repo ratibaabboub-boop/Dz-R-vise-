@@ -3,254 +3,192 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DzRevise — Révisions CEM & Lycée Algérie</title>
+  <title>DzRevise — Révisions CEM & Lycée</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     body { font-family: 'Inter', sans-serif; }
-    .tab-active { background: #059669; color: #fff; }
+    .tab-active { background: #059669; color: #ffffff; }
+    .pill-active { background: #059669; color: #ffffff; border-color: #059669; }
   </style>
-  <link rel="icon" type="image/jpeg" href="d1710a179423ff19056529846a19c1c2.jpg">
-<link rel="apple-touch-icon" href="d1710a179423ff19056529846a19c1c2.jpg">
+  <link rel="icon" type="image/jpeg" href="d1710a179423ff19056529846a19c1c2.jpg" />
+  <link rel="apple-touch-icon" href="d1710a179423ff19056529846a19c1c2.jpg" />
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
 
   <!-- En-tête -->
-  <header class="bg-emerald-600 text-white shadow-md sticky top-0 z-20">
-    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between">
-      <div class="flex items-center gap-2">
-        <span class="text-2xl">📚</span>
+  <header class="bg-emerald-600 text-white shadow-md">
+    <div class="max-w-3xl mx-auto px-4 py-4 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <img src="d1710a179423ff19056529846a19c1c2.jpg" alt="DzRevise" class="w-10 h-10 rounded-full object-cover border-2 border-white shadow-sm" />
         <div>
-          <h1 class="font-extrabold text-lg leading-tight">DzRevise</h1>
-          <p class="text-[11px] text-emerald-100">Programme Algérien • CEM &amp; Lycée</p>
+          <h1 class="text-lg font-bold leading-tight">DzRevise</h1>
+          <p class="text-[11px] text-emerald-100">CEM (1AM–4AM) &amp; Lycée (1AS–3AS)</p>
         </div>
       </div>
-      <select id="levelSelect" class="bg-emerald-700 text-white text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-emerald-500 outline-none">
-        <option value="CEM">CEM (1AM - 4AM)</option>
-        <option value="Lycée">Lycée (1AS - 3AS)</option>
-      </select>
+      <div class="text-right text-[11px] bg-emerald-700/70 px-3 py-1.5 rounded-lg">
+        <div>Fiches lues : <span id="readStat" class="font-bold">0</span></div>
+        <div>Score quiz : <span id="scoreStat" class="font-bold">0</span></div>
+      </div>
     </div>
   </header>
 
-  <!-- Navigation par onglets -->
-  <nav class="bg-white border-b border-slate-200 sticky top-[60px] z-10">
-    <div class="max-w-3xl mx-auto flex text-xs sm:text-sm font-semibold">
-      <button onclick="showTab('home')" id="nav-home" class="flex-1 py-3 tab-active transition">🏠 Accueil</button>
-      <button onclick="showTab('fiches')" id="nav-fiches" class="flex-1 py-3 text-slate-600 hover:bg-slate-50 transition">📄 Fiches</button>
-      <button onclick="showTab('quiz')" id="nav-quiz" class="flex-1 py-3 text-slate-600 hover:bg-slate-50 transition">❓ Quiz</button>
-      <button onclick="showTab('tutor')" id="nav-tutor" class="flex-1 py-3 text-slate-600 hover:bg-slate-50 transition">🤖 Tuteur IA</button>
+  <!-- Navigation principale -->
+  <nav class="bg-white border-b border-slate-200 sticky top-0 z-10 shadow-sm">
+    <div class="max-w-3xl mx-auto px-2 py-2 flex gap-1.5 overflow-x-auto">
+      <button id="nav-home" onclick="showTab('home')" class="tab-active flex-1 px-3 py-2 rounded-lg text-xs font-semibold transition">Accueil</button>
+      <button id="nav-fiches" onclick="showTab('fiches')" class="flex-1 px-3 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">Fiches</button>
+      <button id="nav-quiz" onclick="showTab('quiz')" class="flex-1 px-3 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">Quiz</button>
+      <button id="nav-tutor" onclick="showTab('tutor')" class="flex-1 px-3 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">Tuteur</button>
     </div>
   </nav>
 
   <!-- Contenu principal -->
-  <main class="max-w-3xl mx-auto w-full px-4 py-5 flex-1 space-y-5">
+  <main class="max-w-3xl w-full mx-auto px-4 py-5 flex-1">
 
-    <!-- ONGLET ACCUEIL -->
+    <!-- Onglet Accueil -->
     <section id="tab-home" class="space-y-4">
-      <div class="bg-gradient-to-br from-emerald-600 to-teal-700 text-white rounded-2xl p-5 shadow-sm">
-        <h2 class="text-xl font-bold mb-1">Prêt à réviser ?</h2>
-        <p class="text-sm text-emerald-50 mb-4">Des fiches claires, des quiz rapides et un tuteur IA pour préparer tes contrôles, le BEM et le BAC.</p>
-        <div class="flex flex-wrap gap-2">
-          <button onclick="showTab('fiches')" class="bg-white text-emerald-700 font-bold text-xs px-4 py-2 rounded-xl shadow">Voir les fiches</button>
-          <button onclick="showTab('quiz')" class="bg-emerald-500 text-white font-bold text-xs px-4 py-2 rounded-xl border border-emerald-400">Lancer un quiz</button>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-2 gap-3">
-        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm text-center">
-          <p class="text-2xl font-extrabold text-emerald-600" id="stat-fiches">0</p>
-          <p class="text-xs text-slate-500 font-medium">Fiches lues</p>
-        </div>
-        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm text-center">
-          <p class="text-2xl font-extrabold text-indigo-600" id="stat-score">0/0</p>
-          <p class="text-xs text-slate-500 font-medium">Score Quiz</p>
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+        <h2 class="text-base font-bold text-slate-800 mb-1">Bienvenue sur DzRevise</h2>
+        <p class="text-sm text-slate-600 mb-4">Choisissez votre cycle puis votre année pour accéder directement à vos résumés et quiz du programme algérien.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4">
+            <h3 class="font-bold text-emerald-800 text-sm mb-2">Collège (CEM)</h3>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="openYear('CEM', '1AM')" class="bg-white border border-emerald-300 text-emerald-700 hover:bg-emerald-600 hover:text-white px-3 py-1.5 rounded-lg text-xs font-semibold transition">1AM</button>
+              <button onclick="openYear('CEM', '2AM')" class="bg-white border border-emerald-300 text-emerald-700 hover:bg-emerald-600 hover:text-white px-3 py-1.5 rounded-lg text-xs font-semibold transition">2AM</button>
+              <button onclick="openYear('CEM', '3AM')" class="bg-white border border-emerald-300 text-emerald-700 hover:bg-emerald-600 hover:text-white px-3 py-1.5 rounded-lg text-xs font-semibold transition">3AM</button>
+              <button onclick="openYear('CEM', '4AM')" class="bg-white border border-emerald-300 text-emerald-700 hover:bg-emerald-600 hover:text-white px-3 py-1.5 rounded-lg text-xs font-semibold transition">4AM (BEM)</button>
+            </div>
+          </div>
+          <div class="bg-sky-50 border border-sky-200 rounded-xl p-4">
+            <h3 class="font-bold text-sky-800 text-sm mb-2">Lycée</h3>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="openYear('Lycée', '1AS')" class="bg-white border border-sky-300 text-sky-700 hover:bg-sky-600 hover:text-white px-3 py-1.5 rounded-lg text-xs font-semibold transition">1AS</button>
+              <button onclick="openYear('Lycée', '2AS')" class="bg-white border border-sky-300 text-sky-700 hover:bg-sky-600 hover:text-white px-3 py-1.5 rounded-lg text-xs font-semibold transition">2AS</button>
+              <button onclick="openYear('Lycée', '3AS')" class="bg-white border border-sky-300 text-sky-700 hover:bg-sky-600 hover:text-white px-3 py-1.5 rounded-lg text-xs font-semibold transition">3AS (BAC)</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ONGLET FICHES -->
+    <!-- Onglet Fiches -->
     <section id="tab-fiches" class="hidden space-y-4">
-      <input id="searchFiche" oninput="renderFiches()" type="text" placeholder="Rechercher une matière ou un cours..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 outline-none bg-white" />
+      <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 space-y-3">
+        <div class="flex flex-wrap gap-2">
+          <select id="filterLevel" onchange="updateYearOptions('filterLevel', 'filterYear', renderFiches)" class="border border-slate-300 rounded-lg px-3 py-2 text-xs font-medium bg-white">
+            <option value="CEM">CEM (Collège)</option>
+            <option value="Lycée">Lycée</option>
+          </select>
+          <select id="filterYear" onchange="renderFiches()" class="border border-slate-300 rounded-lg px-3 py-2 text-xs font-medium bg-white">
+            <!-- Rempli dynamiquement -->
+          </select>
+          <input id="searchFiche" oninput="renderFiches()" type="text" placeholder="Rechercher une matière ou un cours..." class="flex-1 min-w-[160px] border border-slate-300 rounded-lg px-3 py-2 text-xs" />
+        </div>
+      </div>
       <div id="fichesList" class="space-y-3"></div>
     </section>
 
-    <!-- ONGLET QUIZ -->
+    <!-- Onglet Quiz -->
     <section id="tab-quiz" class="hidden space-y-4">
-      <div id="quizContainer" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-        <div class="flex justify-between items-center text-xs font-semibold text-slate-500">
-          <span id="quizProgress">Question 1 / 4</span>
-          <span id="quizSubject" class="bg-emerald-50 text-emerald-700 px-2 py-1 rounded-md"></span>
-        </div>
-        <h3 id="quizQuestion" class="text-base font-bold text-slate-800"></h3>
-        <div id="quizOptions" class="space-y-2"></div>
-        <div id="quizFeedback" class="hidden p-3 rounded-xl text-sm"></div>
+      <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-2">
         <div class="flex gap-2">
-          <button id="btnNextQ" onclick="nextQuestion()" class="hidden flex-1 bg-emerald-600 text-white font-bold py-2.5 rounded-xl text-sm">Question suivante</button>
-          <button id="btnAskAI" onclick="sendErrorToAI()" class="hidden bg-indigo-600 text-white font-bold px-4 py-2.5 rounded-xl text-sm">Expliquer avec l'IA</button>
+          <select id="quizLevel" onchange="updateYearOptions('quizLevel', 'quizYear', resetAndRenderQuiz)" class="border border-slate-300 rounded-lg px-3 py-2 text-xs font-medium bg-white">
+            <option value="CEM">CEM (Collège)</option>
+            <option value="Lycée">Lycée</option>
+          </select>
+          <select id="quizYear" onchange="resetAndRenderQuiz()" class="border border-slate-300 rounded-lg px-3 py-2 text-xs font-medium bg-white">
+            <!-- Rempli dynamiquement -->
+          </select>
         </div>
+        <button onclick="resetAndRenderQuiz()" class="text-xs font-semibold text-emerald-700 hover:underline">Recommencer</button>
       </div>
+      <div id="quizContainer" class="bg-white p-5 rounded-xl shadow-sm border border-slate-200"></div>
     </section>
 
-    <!-- ONGLET TUTEUR IA -->
+    <!-- Onglet Tuteur -->
     <section id="tab-tutor" class="hidden space-y-3">
-      <div class="bg-amber-50 border border-amber-200 text-amber-800 p-3 rounded-xl text-xs">
-        <strong>Mode démo :</strong> Pose une question sur un cours du programme algérien (Maths, Physique, Arabe, Sciences, Histoire-Géo...).
-      </div>
-      <div id="chatBox" class="bg-white border border-slate-200 rounded-2xl p-4 h-72 overflow-y-auto space-y-3 text-sm">
-        <div class="bg-emerald-50 text-slate-800 p-3 rounded-xl rounded-tl-none max-w-[85%]">
-          Salam ! Je suis ton tuteur <strong>DzRevise</strong>. Quelle leçon ou quel exercice veux-tu comprendre aujourd'hui ?
+      <div id="chatBox" class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 space-y-3 h-72 overflow-y-auto">
+        <div class="bg-emerald-50 text-emerald-900 text-sm p-3 rounded-xl max-w-[85%]">
+          Salam ! Je suis ton tuteur <strong>DzRevise</strong>. Pose-moi une question sur une formule (ex: loi d'Ohm, Pythagore, dérivée, mitose, PGCD...).
         </div>
       </div>
       <div class="flex gap-2">
-        <input id="chatInput" type="text" placeholder="Écris ta question ici..." class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-emerald-500 bg-white" />
-        <button onclick="sendChat()" class="bg-emerald-600 text-white font-bold px-4 py-2.5 rounded-xl text-sm">Envoyer</button>
+        <input id="chatInput" type="text" placeholder="Écris ta question ici..." class="flex-1 border border-slate-300 rounded-xl px-3 py-2.5 text-sm bg-white" onkeypress="if(event.key==='Enter') sendChat()" />
+        <button onclick="sendChat()" class="bg-emerald-600 text-white px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-emerald-700 transition">Envoyer</button>
       </div>
     </section>
 
   </main>
 
-  <footer class="text-center text-[11px] text-slate-400 py-4">
-    DzRevise • Application éducative gratuite pour les élèves algériens
+  <footer class="text-center text-[11px] text-slate-400 py-4 border-t border-slate-200 bg-white">
+    DzRevise • Application éducative gratuite CEM &amp; Lycée
   </footer>
 
   <script>
+    // ==================== DONNÉES : FICHES ====================
     const fichesData = [
-      { level: 'CEM', subject: 'Mathématiques (4AM)', title: 'Théorème de Thalès', content: 'Si deux droites parallèles coupent deux droites sécantes, alors elles déterminent des triangles dont les côtés sont proportionnels : AM/AB = AN/AC = MN/BC.' },
-      { level: 'CEM', subject: 'Physique (4AM)', title: 'Loi d\'Ohm', content: 'La tension U (en Volts) aux bornes d\'un conducteur ohmique est proportionnelle à l\'intensité I (en Ampères) du courant : U = R × I.' },
-      { level: 'CEM', subject: 'Sciences (4AM)', title: 'Système immunitaire', content: 'Les globules blancs (leucocytes) défendent l\'organisme contre les microbes grâce à la phagocytose et à la production d\'anticorps.' },
-      { level: 'Lycée', subject: 'Mathématiques (3AS)', title: 'Dérivabilité et sens de variation', content: 'Si f\'(x) > 0 sur un intervalle I, alors f est strictement croissante sur I. Si f\'(x) < 0, alors f est strictement décroissante sur I.' },
-      { level: 'Lycée', subject: 'Physique (3AS)', title: 'Suivi temporel d\'une transformation', content: 'Le temps de demi-réaction t1/2 est la durée au bout de laquelle l\'avancement x atteint la moitié de sa valeur finale xf.' }
+      // 1AM
+      { level: 'CEM', year: '1AM', subject: 'Mathématiques', title: 'Les nombres entiers et décimaux (1AM)', content: 'Un nombre décimal comprend une partie entière et une partie décimale séparées par une virgule. On peut le comparer, l\'encadrer, et effectuer des additions, soustractions et multiplications. Multiplier par 10, 100, 1000 décale la virgule vers la droite.' },
+      { level: 'CEM', year: '1AM', subject: 'Physique', title: 'Les états de la matière et circuits électriques (1AM)', content: 'La matière existe sous trois états : solide, liquide et gazeux. Un circuit électrique simple comprend un générateur (pile), une lampe, des fils de connexion et un interrupteur. Le courant circule quand le circuit est fermé.' },
+      { level: 'CEM', year: '1AM', subject: 'Sciences Naturelles', title: 'Alimentation et croissance (1AM)', content: 'Une alimentation équilibrée comprend des aliments bâtisseurs (protéines), énergétiques (glucides, lipides) et fonctionnels (vitamines, sels minéraux, eau). Chez les plantes vertes, la photosynthèse nécessite de la lumière, de l\'eau et du CO2.' },
+      { level: 'CEM', year: '1AM', subject: 'Français', title: 'Le texte explicatif et types de phrases (1AM)', content: 'Le texte explicatif sert à informer et faire comprendre un phénomène. Il utilise le présent de vérité générale, des définitions et des exemples. Les 4 types de phrases sont : déclarative, interrogative, impérative et exclamative.' },
+
+      // 2AM
+      { level: 'CEM', year: '2AM', subject: 'Mathématiques', title: 'Priorités opératoires et fractions (2AM)', content: 'Sans parenthèses, on effectue d\'abord les multiplications et divisions, puis les additions et soustractions. Avec parenthèses, on commence par les parenthèses intérieures. Pour additionner deux fractions de même dénominateur, on additionne les numérateurs.' },
+      { level: 'CEM', year: '2AM', subject: 'Physique', title: 'Transformations physiques et chimiques (2AM)', content: 'Une transformation physique (fusion, vaporisation, solidification) ne change pas la nature des substances : elle est réversible. Une transformation chimique (combustion, rouille) crée de nouvelles substances.' },
+      { level: 'CEM', year: '2AM', subject: 'Sciences Naturelles', title: 'Milieu de vie et chaînes alimentaires (2AM)', content: 'Un écosystème regroupe des êtres vivants (biocénose) et leur milieu (biotope). Les chaînes alimentaires comprennent les producteurs (plantes), consommateurs (herbivores, carnivores) et décomposeurs.' },
+      { level: 'CEM', year: '2AM', subject: 'Français', title: 'Le conte et le récit imaginaire (2AM)', content: 'Le conte se déroule en 3 étapes : situation initiale (calme), déroulement des événements (problème, actions), et situation finale (résolution). Temps dominants : imparfait et passé simple.' },
+
+      // 3AM
+      { level: 'CEM', year: '3AM', subject: 'Mathématiques', title: 'Nombres relatifs, puissances et Pythagore (3AM)', content: 'Produit de deux relatifs : même signe = positif (+), signes différents = négatif (-). Puissances : a^m × a^n = a^(m+n). Théorème de Pythagore (triangle rectangle en A) : BC² = AB² + AC².' },
+      { level: 'CEM', year: '3AM', subject: 'Physique', title: 'Énergie, travail et courant continu (3AM)', content: 'L\'énergie se conserve mais se transforme (électrique, thermique, mécanique). Dans un circuit en série, l\'intensité est la même partout ; en dérivation, les intensités s\'additionnent (loi des nœuds).' },
+      { level: 'CEM', year: '3AM', subject: 'Sciences Naturelles', title: 'Tectonique des plaques et séismes (3AM)', content: 'La surface de la Terre est découpée en plaques lithosphériques mobiles. Leur rapprochement ou éloignement provoque des séismes, des volcans et la formation des chaînes de montagnes.' },
+      { level: 'CEM', year: '3AM', subject: 'Français', title: 'Le fait divers et la voix passive (3AM)', content: 'Le fait divers rapporte un événement réel et insolite en répondant aux questions : Qui ? Quoi ? Où ? Quand ? Comment ? Pourquoi ? Il emploie souvent le passé composé et la voix passive.' },
+
+      // 4AM
+      { level: 'CEM', year: '4AM', subject: 'Mathématiques', title: 'Développement, Factorisation et PGCD (4AM)', content: 'Développer : k(a+b) = ka+kb. Identités remarquables : (a+b)² = a²+2ab+b², (a-b)² = a²-2ab+b², (a-b)(a+b) = a²-b². Le PGCD (algorithme d\'Euclide) sert à rendre une fraction irréductible.' },
+      { level: 'CEM', year: '4AM', subject: 'Physique', title: 'Loi d\'Ohm, ions et forces (4AM)', content: 'Loi d\'Ohm : U = R × I (U en V, R en Ω, I en A). Un atome neutre qui gagne des électrons devient un anion (-), s\'il en perd un cation (+). Un corps en équilibre à deux forces a des forces de même intensité, même droite d\'action et sens opposés.' },
+      { level: 'CEM', year: '4AM', subject: 'Sciences Naturelles', title: 'Digestion, immunité et génétique (4AM)', content: 'Les enzymes transforment les aliments en nutriments absorbés par les villosités intestinales. L\'immunité protège le corps grâce aux globules blancs. L\'information génétique est portée par les chromosomes dans le noyau.' },
+      { level: 'CEM', year: '4AM', subject: 'Français', title: 'Le texte argumentatif (4AM)', content: 'Il défend une thèse avec des arguments et des exemples reliés par des connecteurs logiques : d\'abord, ensuite, car, donc, c\'est pourquoi, cependant. Les verbes d\'opinion introduisent le point de vue.' },
+      { level: 'CEM', year: '4AM', subject: 'Histoire-Géographie', title: 'La Révolution algérienne 1954-1962 (4AM)', content: 'Déclenchée le 1er novembre 1954 par le FLN/ALN. Dates clés : Congrès de la Soummam (20 août 1956), grève des 8 jours (1957), manifestations du 11 décembre 1960, Accords d\'Évian (18 mars 1962) et Indépendance le 5 juillet 1962.' },
+
+      // 1AS
+      { level: 'Lycée', year: '1AS', subject: 'Mathématiques', title: 'Ensembles de nombres et fonctions (1AS)', content: 'Ensembles : ℕ ⊂ ℤ ⊂ 𝔻 ⊂ ℚ ⊂ ℝ. Pour étudier f, on détermine son domaine de définition, son sens de variation et sa parité (paire : f(-x)=f(x), impaire : f(-x)=-f(x)).' },
+      { level: 'Lycée', year: '1AS', subject: 'Physique', title: 'Structure de l\'atome et tableau périodique (1AS)', content: 'Symbole A_Z X (Z = protons/électrons, A = nucléons). Répartition électronique : K(2), L(8), M(8). Les éléments d\'une même colonne ont le même nombre d\'électrons sur la couche externe.' },
+      { level: 'Lycée', year: '1AS', subject: 'Sciences Naturelles', title: 'La mitose et la croissance (1AS)', content: 'La mitose est une division cellulaire conforme : une cellule mère donne deux cellules filles génétiquement identiques. Les 4 phases : Prophase, Métaphase, Anaphase et Télophase.' },
+      { level: 'Lycée', year: '1AS', subject: 'Français', title: 'La vulgarisation scientifique (1AS)', content: 'Utilise des procédés explicatifs (définition, illustration, reformulation, comparaison) et un lexique spécialisé. Privilégie la neutralité et la tournure impersonnelle.' },
+
+      // 2AS
+      { level: 'Lycée', year: '2AS', subject: 'Mathématiques', title: 'Dérivation et étude de fonctions (2AS)', content: 'Équation de la tangente en x0 : y = f\'(x0)(x - x0) + f(x0). Si f\'(x) > 0, f est strictement croissante ; si f\'(x) < 0, f est strictement décroissante.' },
+      { level: 'Lycée', year: '2AS', subject: 'Physique', title: 'Travail, énergie cinétique et potentielle (2AS)', content: 'Travail : W = F · AB · cos(α). Énergie cinétique : Ec = ½ m·v². Énergie potentielle de pesanteur : Epp = m·g·h. Sans frottements, Em = Ec + Epp se conserve.' },
+      { level: 'Lycée', year: '2AS', subject: 'Sciences Naturelles', title: 'La régulation de la glycémie (2AS)', content: 'Glycémie normale ≈ 1 g/L. Hyperglycémie : le pancréas sécrète l\'insuline (stockage en glycogène). Hypoglycémie : il sécrète le glucagon.' },
+      { level: 'Lycée', year: '2AS', subject: 'Français', title: 'Le plaidoyer et le réquisitoire (2AS)', content: 'Le plaidoyer défend une cause avec un lexique mélioratif. Le réquisitoire critique ou accuse avec un lexique péjoratif. L\'auteur s\'implique grâce aux modalisateurs.' },
+
+      // 3AS (BAC)
+      { level: 'Lycée', year: '3AS', subject: 'Mathématiques', title: 'Exponentielles, logarithmes et suites (BAC)', content: 'exp(0)=1, (e^x)\' = e^x. ln(1)=0, (ln x)\' = 1/x, ln(ab) = ln a + ln b. Suite arithmétique : u_n = u_0 + n·r ; géométrique : u_n = u_0 · q^n.' },
+      { level: 'Lycée', year: '3AS', subject: 'Physique', title: 'Circuits RC/RL et lois de Newton (BAC)', content: 'Circuit RC : constante de temps τ = R·C, uc(t) = E(1 - e^(-t/τ)). Deuxième loi de Newton : ΣF_ext = m·a_G.' },
+      { level: 'Lycée', year: '3AS', subject: 'Sciences Naturelles', title: 'Synthèse des protéines (BAC)', content: '2 étapes : 1) Transcription dans le noyau (ADN → ARNm par l\'ARN polymérase). 2) Traduction dans le cytoplasme par les ribosomes (ARNm → acides aminés).' },
+      { level: 'Lycée', year: '3AS', subject: 'Philosophie', title: 'La méthode dialectique (BAC)', content: 'Pour un sujet ouvert ("Peut-on... ?") : Introduction (problématique), Thèse + arguments, Antithèse + limites, Synthèse, Conclusion.' },
+      { level: 'Lycée', year: '3AS', subject: 'Histoire-Géographie', title: 'La Guerre froide (BAC)', content: 'Deux blocs après 1945 : Ouest (USA, OTAN) et Est (URSS, Pacte de Varsovie). Crises : Berlin, Corée, Cuba (1962). Fin : chute du mur de Berlin (1989) et dissolution de l\'URSS (1991).' }
     ];
 
+    // ==================== DONNÉES : QUIZ ====================
     const quizData = [
-      { level: 'CEM', subject: 'Physique', q: 'Quelle est la formule correcte de la loi d\'Ohm ?', options: ['U = R / I', 'U = R × I', 'I = U × R', 'R = U × I'], ans: 1, exp: 'La tension U est égale à la résistance R multipliée par l\'intensité I.' },
-      { level: 'CEM', subject: 'Maths', q: 'Dans le théorème de Thalès, quelle condition est obligatoire ?', options: ['Un angle droit', 'Deux droites parallèles', 'Deux côtés égaux', 'Un cercle'], ans: 1, exp: 'Les rapports égaux ne s\'appliquent que si les deux droites coupant les sécantes sont parallèles.' },
-      { level: 'Lycée', subject: 'Maths', q: 'Si f\'(x) est négative sur [a, b], la fonction f est :', options: ['Croissante', 'Constante', 'Décroissante', 'Nulle'], ans: 2, exp: 'Le signe négatif de la dérivée indique que la fonction diminue sur l\'intervalle.' },
-      { level: 'Lycée', subject: 'Physique', q: 'Que représente t1/2 en chimie ?', options: ['La fin totale', 'Le temps de demi-réaction', 'La vitesse initiale', 'La masse molaire'], ans: 1, exp: 'C\'est la durée nécessaire pour atteindre xf / 2.' }
-    ];
-
-    let readCount = 0;
-    let currentQ = 0;
-    let score = 0;
-    let answered = 0;
-    let lastError = '';
-
-    function showTab(tab) {
-      ['home', 'fiches', 'quiz', 'tutor'].forEach(t => {
-        document.getElementById('tab-' + t).classList.add('hidden');
-        document.getElementById('nav-' + t).className = 'flex-1 py-3 text-slate-600 hover:bg-slate-50 transition';
-      });
-      document.getElementById('tab-' + tab).classList.remove('hidden');
-      document.getElementById('nav-' + tab).className = 'flex-1 py-3 tab-active transition';
-      if (tab === 'fiches') renderFiches();
-      if (tab === 'quiz') renderQuiz();
-    }
-
-    function renderFiches() {
-      const q = document.getElementById('searchFiche').value.toLowerCase();
-      const lvl = document.getElementById('levelSelect').value;
-      const list = document.getElementById('fichesList');
-      list.innerHTML = '';
-      fichesData.filter(f => f.level === lvl && (f.title.toLowerCase().includes(q) || f.subject.toLowerCase().includes(q)))
-        .forEach(f => {
-          const card = document.createElement('div');
-          card.className = 'bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-2';
-          card.innerHTML = `
-            <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">${f.subject}</span>
-            <h3 class="font-bold text-slate-800">${f.title}</h3>
-            <p class="text-sm text-slate-600 leading-relaxed">${f.content}</p>
-            <button onclick="markRead(this)" class="text-xs font-semibold text-emerald-600 hover:underline">Marquer comme lue ✓</button>
-          `;
-          list.appendChild(card);
-        });
-    }
-
-    function markRead(btn) {
-      if (!btn.disabled) {
-        btn.disabled = true;
-        btn.textContent = 'Lue ✓';
-        btn.classList.add('text-slate-400');
-        readCount++;
-        document.getElementById('stat-fiches').textContent = readCount;
-      }
-    }
-
-    function renderQuiz() {
-      const item = quizData[currentQ % quizData.length];
-      document.getElementById('quizProgress').textContent = `Question ${(currentQ % quizData.length) + 1} / ${quizData.length}`;
-      document.getElementById('quizSubject').textContent = `${item.level} • ${item.subject}`;
-      document.getElementById('quizQuestion').textContent = item.q;
-      const opts = document.getElementById('quizOptions');
-      opts.innerHTML = '';
-      document.getElementById('quizFeedback').classList.add('hidden');
-      document.getElementById('btnNextQ').classList.add('hidden');
-      document.getElementById('btnAskAI').classList.add('hidden');
-
-      item.options.forEach((opt, i) => {
-        const b = document.createElement('button');
-        b.className = 'w-full text-left px-4 py-3 rounded-xl border border-slate-200 text-sm font-medium hover:bg-slate-50 transition';
-        b.textContent = opt;
-        b.onclick = () => checkAnswer(i, item, b);
-        opts.appendChild(b);
-      });
-    }
-
-    function checkAnswer(i, item, btn) {
-      const buttons = document.getElementById('quizOptions').querySelectorAll('button');
-      buttons.forEach(b => b.disabled = true);
-      answered++;
-      const fb = document.getElementById('quizFeedback');
-      fb.classList.remove('hidden');
-
-      if (i === item.ans) {
-        score++;
-        btn.className = 'w-full text-left px-4 py-3 rounded-xl border border-emerald-500 bg-emerald-50 text-emerald-800 text-sm font-bold';
-        fb.className = 'p-3 rounded-xl text-sm bg-emerald-50 text-emerald-800 border border-emerald-200';
-        fb.textContent = 'Bravo ! ' + item.exp;
-      } else {
-        btn.className = 'w-full text-left px-4 py-3 rounded-xl border border-red-400 bg-red-50 text-red-800 text-sm font-bold';
-        buttons[item.ans].className = 'w-full text-left px-4 py-3 rounded-xl border border-emerald-500 bg-emerald-50 text-emerald-800 text-sm font-bold';
-        fb.className = 'p-3 rounded-xl text-sm bg-red-50 text-red-800 border border-red-200';
-        fb.textContent = 'Pas tout à fait. ' + item.exp;
-        lastError = `Peux-tu m'expliquer simplement cette question : "${item.q}" ?`;
-        document.getElementById('btnAskAI').classList.remove('hidden');
-      }
-      document.getElementById('stat-score').textContent = `${score}/${answered}`;
-      document.getElementById('btnNextQ').classList.remove('hidden');
-    }
-
-    function nextQuestion() {
-      currentQ++;
-      renderQuiz();
-    }
-
-    function sendErrorToAI() {
-      showTab('tutor');
-      document.getElementById('chatInput').value = lastError;
-      sendChat();
-    }
-
-    function sendChat() {
-      const input = document.getElementById('chatInput');
-      const text = input.value.trim();
-      if (!text) return;
-      const box = document.getElementById('chatBox');
-
-      box.innerHTML += `<div class="bg-emerald-600 text-white p-3 rounded-xl rounded-tr-none max-w-[85%] ml-auto">${text}</div>`;
-      input.value = '';
-
-      setTimeout(() => {
-        box.innerHTML += `<div class="bg-slate-100 text-slate-800 p-3 rounded-xl rounded-tl-none max-w-[85%]">
-          Bonne question ! Pour bien retenir ce point du programme algérien, relis la formule clé dans l'onglet <strong>Fiches</strong> puis refais le quiz pour t'entraîner. (L'IA complète pourra être connectée via un serveur sécurisé plus tard.)
-        </div>`;
-        box.scrollTop = box.scrollHeight;
-      }, 400);
-    }
-
-    document.getElementById('levelSelect').addEventListener('change', () => {
-      if (!document.getElementById('tab-fiches').classList.contains('hidden')) renderFiches();
-    });
-  </script>
-</body>
-</html>
+      // 1AM
+      { level: 'CEM', year: '1AM', subject: 'Maths', q: 'Combien vaut 4,5 × 100 ?', options: ['45', '450', '4500'], answer: 1 },
+      { level: 'CEM', year: '1AM', subject: 'Physique', q: 'Dans quel cas le courant électrique circule-t-il ?', options: ['Circuit ouvert', 'Circuit fermé', 'Sans générateur'], answer: 1 },
+      { level: 'CEM', year: '1AM', subject: 'Sciences', q: 'De quoi une plante verte a-t-elle besoin pour la photosynthèse ?', options: ['Lumière, eau et CO2', 'Sucre uniquement', 'Obscurité'], answer: 0 },
+      // 2AM
+      { level: 'CEM', year: '2AM', subject: 'Maths', q: 'Combien vaut 2 + 3 × 4 ?', options: ['20', '14', '24'], answer: 1 },
+      { level: 'CEM', year: '2AM', subject: 'Physique', q: 'La fusion de la glace est une transformation :', options: ['Chimique', 'Physique', 'Impossible'], answer: 1 },
+      { level: 'CEM', year: '2AM', subject: 'Sciences', q: 'Dans une chaîne alimentaire, les plantes vertes sont des :', options: ['Producteurs', 'Décomposeurs', 'Carnivores'], answer: 0 },
+      // 3AM
+      { level: 'CEM', year: '3AM', subject: 'Maths', q: 'Quel est le résultat de (-3) × (-5) ?', options: ['-15', '+15', '-8'], answer: 1 },
+      { level: 'CEM', year: '3AM', subject: 'Physique', q: 'Dans un circuit en série, l\'intensité du courant est :', options: ['Nulle', 'La même partout', 'Différente partout'], answer: 1 },
+      { level: 'CEM', year: '3AM', subject: 'Sciences', q: 'Qu\'est-ce qui provoque la majorité des séismes ?', options: ['Le vent', 'Le mouvement des plaques tectoniques', 'La pluie'], answer: 1 },
+      // 4AM
+      { level: 'CEM', year: '4AM', subject: 'Maths', q: 'Quelle est la forme développée de (x + 3)² ?', options: ['x² + 9', 'x² + 6x + 9', 'x² + 3x + 9'], answer: 1 },
+      { level: 'CEM', year: '4AM', subject: 'Physique', q: 'Quelle formule exprime la loi d\'Ohm ?', options: ['U = R / I', 'U = R × I', 'I = R × U'], 
