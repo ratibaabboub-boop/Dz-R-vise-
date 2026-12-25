@@ -10,7 +10,7 @@
   <style>
     body { font-family: 'Inter', sans-serif; }
     .tab-active { background: #059669; color: #ffffff; }
-    .pill-active { background: #059669; color: #ffffff; border-color: #059669; }
+    .trim-active { background: #059669; color: #ffffff; border-color: #059669; }
   </style>
   <link rel="icon" type="image/jpeg" href="d1710a179423ff19056529846a19c1c2.jpg" />
   <link rel="apple-touch-icon" href="d1710a179423ff19056529846a19c1c2.jpg" />
@@ -28,18 +28,17 @@
         </div>
       </div>
       <div class="text-right text-[11px] bg-emerald-700/70 px-3 py-1.5 rounded-lg">
-        <div>Fiches lues : <span id="readStat" class="font-bold">0</span></div>
-        <div>Score quiz : <span id="scoreStat" class="font-bold">0</span></div>
+        <div>Leçons lues : <span id="readStat" class="font-bold">0</span></div>
+        <div>Bonnes réponses : <span id="scoreStat" class="font-bold">0</span></div>
       </div>
     </div>
   </header>
 
-  <!-- Navigation principale -->
+  <!-- Navigation -->
   <nav class="bg-white border-b border-slate-200 sticky top-0 z-10 shadow-sm">
-    <div class="max-w-3xl mx-auto px-2 py-2 flex gap-1.5 overflow-x-auto">
+    <div class="max-w-3xl mx-auto px-2 py-2 flex gap-1.5">
       <button id="nav-home" onclick="showTab('home')" class="tab-active flex-1 px-3 py-2 rounded-lg text-xs font-semibold transition">Accueil</button>
-      <button id="nav-fiches" onclick="showTab('fiches')" class="flex-1 px-3 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">Fiches</button>
-      <button id="nav-quiz" onclick="showTab('quiz')" class="flex-1 px-3 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">Quiz</button>
+      <button id="nav-cours" onclick="showTab('cours')" class="flex-1 px-3 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">Cours &amp; Quiz</button>
       <button id="nav-tutor" onclick="showTab('tutor')" class="flex-1 px-3 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">Tuteur</button>
     </div>
   </nav>
@@ -50,8 +49,8 @@
     <!-- Onglet Accueil -->
     <section id="tab-home" class="space-y-4">
       <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
-        <h2 class="text-base font-bold text-slate-800 mb-1">Bienvenue sur DzRevise</h2>
-        <p class="text-sm text-slate-600 mb-4">Choisissez votre cycle puis votre année pour accéder directement à vos résumés et quiz du programme algérien.</p>
+        <h2 class="text-base font-bold text-slate-800 mb-1">Choisissez votre année</h2>
+        <p class="text-sm text-slate-600 mb-4">Chaque année est organisée en <strong>3 trimestres</strong>. Chaque leçon contient son <strong>résumé</strong>, son <strong>schéma</strong> et son <strong>quiz</strong>.</p>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4">
             <h3 class="font-bold text-emerald-800 text-sm mb-2">Collège (CEM)</h3>
@@ -74,45 +73,45 @@
       </div>
     </section>
 
-    <!-- Onglet Fiches -->
-    <section id="tab-fiches" class="hidden space-y-4">
+    <!-- Onglet Cours & Quiz -->
+    <section id="tab-cours" class="hidden space-y-4">
       <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 space-y-3">
         <div class="flex flex-wrap gap-2">
-          <select id="filterLevel" onchange="updateYearOptions('filterLevel', 'filterYear', renderFiches)" class="border border-slate-300 rounded-lg px-3 py-2 text-xs font-medium bg-white">
-            <option value="CEM">CEM (Collège)</option>
+          <select id="filterLevel" onchange="updateYearOptions()" class="border border-slate-300 rounded-lg px-3 py-2 text-xs font-medium bg-white">
+            <option value="CEM">CEM</option>
             <option value="Lycée">Lycée</option>
           </select>
-          <select id="filterYear" onchange="renderFiches()" class="border border-slate-300 rounded-lg px-3 py-2 text-xs font-medium bg-white">
-            <!-- Rempli dynamiquement -->
+          <select id="filterYear" onchange="renderLessons()" class="border border-slate-300 rounded-lg px-3 py-2 text-xs font-medium bg-white"></select>
+          <select id="filterSubject" onchange="renderLessons()" class="flex-1 min-w-[150px] border border-slate-300 rounded-lg px-3 py-2 text-xs font-medium bg-white">
+            <option value="Toutes">Toutes les matières</option>
+            <option value="Mathématiques">Mathématiques</option>
+            <option value="Physique">Physique</option>
+            <option value="Sciences Naturelles">Sciences Naturelles</option>
+            <option value="Arabe">Arabe</option>
+            <option value="Français">Français</option>
+            <option value="Anglais">Anglais</option>
+            <option value="Histoire-Géographie">Histoire-Géographie</option>
+            <option value="Éducation Islamique">Éducation Islamique</option>
+            <option value="Éducation Civique">Éducation Civique</option>
+            <option value="Philosophie">Philosophie</option>
           </select>
-          <input id="searchFiche" oninput="renderFiches()" type="text" placeholder="Rechercher une matière ou un cours..." class="flex-1 min-w-[160px] border border-slate-300 rounded-lg px-3 py-2 text-xs" />
         </div>
-      </div>
-      <div id="fichesList" class="space-y-3"></div>
-    </section>
 
-    <!-- Onglet Quiz -->
-    <section id="tab-quiz" class="hidden space-y-4">
-      <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-2">
-        <div class="flex gap-2">
-          <select id="quizLevel" onchange="updateYearOptions('quizLevel', 'quizYear', resetAndRenderQuiz)" class="border border-slate-300 rounded-lg px-3 py-2 text-xs font-medium bg-white">
-            <option value="CEM">CEM (Collège)</option>
-            <option value="Lycée">Lycée</option>
-          </select>
-          <select id="quizYear" onchange="resetAndRenderQuiz()" class="border border-slate-300 rounded-lg px-3 py-2 text-xs font-medium bg-white">
-            <!-- Rempli dynamiquement -->
-          </select>
+        <div class="grid grid-cols-3 gap-2">
+          <button id="trim-T1" onclick="setTrimester('T1')" class="trim-active border border-slate-300 rounded-lg py-2 text-xs font-semibold transition">1er Trimestre</button>
+          <button id="trim-T2" onclick="setTrimester('T2')" class="border border-slate-300 text-slate-600 rounded-lg py-2 text-xs font-semibold hover:bg-slate-50 transition">2e Trimestre</button>
+          <button id="trim-T3" onclick="setTrimester('T3')" class="border border-slate-300 text-slate-600 rounded-lg py-2 text-xs font-semibold hover:bg-slate-50 transition">3e Trimestre</button>
         </div>
-        <button onclick="resetAndRenderQuiz()" class="text-xs font-semibold text-emerald-700 hover:underline">Recommencer</button>
       </div>
-      <div id="quizContainer" class="bg-white p-5 rounded-xl shadow-sm border border-slate-200"></div>
+
+      <div id="lessonsList" class="space-y-4"></div>
     </section>
 
     <!-- Onglet Tuteur -->
     <section id="tab-tutor" class="hidden space-y-3">
       <div id="chatBox" class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 space-y-3 h-72 overflow-y-auto">
         <div class="bg-emerald-50 text-emerald-900 text-sm p-3 rounded-xl max-w-[85%]">
-          Salam ! Je suis ton tuteur <strong>DzRevise</strong>. Pose-moi une question sur une formule (ex: loi d'Ohm, Pythagore, dérivée, mitose, PGCD...).
+          Salam ! Je suis ton tuteur <strong>DzRevise</strong>. Pose-moi une question rapide (ex : loi d'Ohm, Pythagore, PGCD, mitose, circuit RC, dérivée...).
         </div>
       </div>
       <div class="flex gap-2">
@@ -124,71 +123,219 @@
   </main>
 
   <footer class="text-center text-[11px] text-slate-400 py-4 border-t border-slate-200 bg-white">
-    DzRevise • Application éducative gratuite CEM &amp; Lycée
+    DzRevise • Programme algérien CEM &amp; Lycée
   </footer>
 
   <script>
-    // ==================== DONNÉES : FICHES ====================
-    const fichesData = [
-      // 1AM
-      { level: 'CEM', year: '1AM', subject: 'Mathématiques', title: 'Les nombres entiers et décimaux (1AM)', content: 'Un nombre décimal comprend une partie entière et une partie décimale séparées par une virgule. On peut le comparer, l\'encadrer, et effectuer des additions, soustractions et multiplications. Multiplier par 10, 100, 1000 décale la virgule vers la droite.' },
-      { level: 'CEM', year: '1AM', subject: 'Physique', title: 'Les états de la matière et circuits électriques (1AM)', content: 'La matière existe sous trois états : solide, liquide et gazeux. Un circuit électrique simple comprend un générateur (pile), une lampe, des fils de connexion et un interrupteur. Le courant circule quand le circuit est fermé.' },
-      { level: 'CEM', year: '1AM', subject: 'Sciences Naturelles', title: 'Alimentation et croissance (1AM)', content: 'Une alimentation équilibrée comprend des aliments bâtisseurs (protéines), énergétiques (glucides, lipides) et fonctionnels (vitamines, sels minéraux, eau). Chez les plantes vertes, la photosynthèse nécessite de la lumière, de l\'eau et du CO2.' },
-      { level: 'CEM', year: '1AM', subject: 'Français', title: 'Le texte explicatif et types de phrases (1AM)', content: 'Le texte explicatif sert à informer et faire comprendre un phénomène. Il utilise le présent de vérité générale, des définitions et des exemples. Les 4 types de phrases sont : déclarative, interrogative, impérative et exclamative.' },
+    const lessonsData = [
+      // ==================== 1AM : T1 ====================
+      {
+        level: 'CEM', year: '1AM', trimester: 'T1', subject: 'Mathématiques',
+        title: '1. Nombres entiers et décimaux',
+        summary: 'Un nombre décimal a une partie entière et une partie décimale séparées par une virgule. Multiplier par 10, 100, 1000 décale la virgule à droite ; diviser la décale à gauche.',
+        schema: `   28 , 07\n   ──   ──\n   │    └─ Partie décimale (07/100)\n   └────── Partie entière`,
+        quiz: [
+          { q: 'Que vaut 3,45 × 100 ?', options: ['34,5', '345', '3450'], answer: 1 },
+          { q: 'Quel nombre est le plus grand ?', options: ['5,09', '5,9', '5,19'], answer: 1 }
+        ]
+      },
+      {
+        level: 'CEM', year: '1AM', trimester: 'T1', subject: 'Physique',
+        title: '1. Le circuit électrique simple',
+        summary: 'Un circuit simple contient une pile (générateur), une lampe, des fils et un interrupteur. Le courant circule uniquement quand le circuit est fermé.',
+        schema: `+---[ Interrupteur ]---+\n|                      |\n(Pile)              (Lampe)\n+----------------------+`,
+        quiz: [
+          { q: 'Quand l\'interrupteur est ouvert, la lampe est :', options: ['Allumée', 'Éteinte', 'Cassée'], answer: 1 },
+          { q: 'Qui fournit le courant ?', options: ['La lampe', 'La pile', 'Le fil'], answer: 1 }
+        ]
+      },
+      {
+        level: 'CEM', year: '1AM', trimester: 'T1', subject: 'Sciences Naturelles',
+        title: '1. Origine et rôle des aliments',
+        summary: 'Les aliments sont bâtisseurs (protéines : croissance), énergétiques (glucides/lipides : énergie) ou fonctionnels (eau, vitamines, sels minéraux : protection).',
+        schema: `Bâtisseurs   → Protéines (croissance)\nÉnergétiques → Glucides / Lipides (énergie)\nFonctionnels → Vitamines / Eau (protection)`,
+        quiz: [
+          { q: 'Les protéines servent surtout à :', options: ['La croissance', 'Dormir', 'Éclairer'], answer: 0 },
+          { q: 'Le pain est un aliment :', options: ['Énergétique', 'Fonctionnel', 'Minéral'], answer: 0 }
+        ]
+      },
+      {
+        level: 'CEM', year: '1AM', trimester: 'T1', subject: 'Français',
+        title: '1. Le texte explicatif',
+        summary: 'Il sert à informer et expliquer un phénomène. Il utilise le présent de vérité générale, des définitions et des exemples.',
+        schema: `Structure : Question / Constat → Explication (définition, exemple) → Conclusion`,
+        quiz: [
+          { q: 'Quel temps domine dans le texte explicatif ?', options: ['Passé simple', 'Présent de vérité générale', 'Futur'], answer: 1 }
+        ]
+      },
+      // ==================== 1AM : T2 ====================
+      {
+        level: 'CEM', year: '1AM', trimester: 'T2', subject: 'Mathématiques',
+        title: '2. Division euclidienne et fractions',
+        summary: 'Dividende = (Diviseur × Quotient) + Reste (avec Reste < Diviseur). Une fraction a/b se simplifie en divisant numérateur et dénominateur par un même nombre.',
+        schema: `17 = (5 × 3) + 2\n     div  q   reste (< 5)`,
+        quiz: [
+          { q: 'Lequel est divisible par 3 ?', options: ['14', '27', '32'], answer: 1 },
+          { q: 'Quelle fraction égale 1/2 ?', options: ['2/3', '3/6', '4/6'], answer: 1 }
+        ]
+      },
+      {
+        level: 'CEM', year: '1AM', trimester: 'T2', subject: 'Mathématiques',
+        title: '3. Périmètres et aires',
+        summary: 'Rectangle : P = (L+l)×2, A = L×l. Carré : P = 4×c, A = c×c. Triangle rectangle : A = (a×b)/2.',
+        schema: `Rectangle (L, l) :  P = 2×(L+l)  |  A = L×l\nCarré (c)        :  P = 4×c      |  A = c²`,
+        quiz: [
+          { q: 'Aire d\'un rectangle 6 cm × 4 cm :', options: ['20 cm²', '24 cm²', '10 cm²'], answer: 1 }
+        ]
+      },
+      // ==================== 1AM : T3 ====================
+      {
+        level: 'CEM', year: '1AM', trimester: 'T3', subject: 'Mathématiques',
+        title: '4. Nombres relatifs et proportionnalité',
+        summary: 'Les relatifs regroupent les nombres positifs (+) et négatifs (-). Pour calculer t% d\'un nombre N : (N × t) / 100.',
+        schema: `<── -3 ── -2 ── -1 ── 0 ── +1 ── +2 ── +3 ──>`,
+        quiz: [
+          { q: 'Que vaut 10% de 250 DA ?', options: ['25 DA', '50 DA', '10 DA'], answer: 0 },
+          { q: 'L\'opposé de +7 est :', options: ['+7', '0', '-7'], answer: 2 }
+        ]
+      },
 
-      // 2AM
-      { level: 'CEM', year: '2AM', subject: 'Mathématiques', title: 'Priorités opératoires et fractions (2AM)', content: 'Sans parenthèses, on effectue d\'abord les multiplications et divisions, puis les additions et soustractions. Avec parenthèses, on commence par les parenthèses intérieures. Pour additionner deux fractions de même dénominateur, on additionne les numérateurs.' },
-      { level: 'CEM', year: '2AM', subject: 'Physique', title: 'Transformations physiques et chimiques (2AM)', content: 'Une transformation physique (fusion, vaporisation, solidification) ne change pas la nature des substances : elle est réversible. Une transformation chimique (combustion, rouille) crée de nouvelles substances.' },
-      { level: 'CEM', year: '2AM', subject: 'Sciences Naturelles', title: 'Milieu de vie et chaînes alimentaires (2AM)', content: 'Un écosystème regroupe des êtres vivants (biocénose) et leur milieu (biotope). Les chaînes alimentaires comprennent les producteurs (plantes), consommateurs (herbivores, carnivores) et décomposeurs.' },
-      { level: 'CEM', year: '2AM', subject: 'Français', title: 'Le conte et le récit imaginaire (2AM)', content: 'Le conte se déroule en 3 étapes : situation initiale (calme), déroulement des événements (problème, actions), et situation finale (résolution). Temps dominants : imparfait et passé simple.' },
+      // ==================== 2AM ====================
+      {
+        level: 'CEM', year: '2AM', trimester: 'T1', subject: 'Mathématiques',
+        title: '1. Priorités opératoires',
+        summary: 'On calcule d\'abord les parenthèses, puis × et ÷ (de gauche à droite), puis + et -.',
+        schema: `1. ( Parenthèses ) → 2. × et ÷ → 3. + et -`,
+        quiz: [
+          { q: 'Combien vaut 5 + 2 × 3 ?', options: ['21', '11', '16'], answer: 1 }
+        ]
+      },
+      {
+        level: 'CEM', year: '2AM', trimester: 'T1', subject: 'Physique',
+        title: '1. Transformations physiques et chimiques',
+        summary: 'Une transformation physique (fusion, vaporisation) est réversible et ne change pas la nature de la matière. Une transformation chimique (combustion) crée de nouvelles substances.',
+        schema: `Physique  : Glace ⇄ Eau (même nature)\nChimique  : Bois + O₂ → Cendres + CO₂ (nouvelle nature)`,
+        quiz: [
+          { q: 'La fusion de la glace est :', options: ['Chimique', 'Physique', 'Impossible'], answer: 1 }
+        ]
+      },
+      {
+        level: 'CEM', year: '2AM', trimester: 'T2', subject: 'Sciences Naturelles',
+        title: '1. Écosystème et chaînes alimentaires',
+        summary: 'Producteurs (plantes) → Consommateurs (herbivores, carnivores) → Décomposeurs.',
+        schema: `Herbe (Producteur) → Mouton (Herbivore) → Loup (Carnivore)`,
+        quiz: [
+          { q: 'Les plantes vertes sont des :', options: ['Producteurs', 'Décomposeurs', 'Carnivores'], answer: 0 }
+        ]
+      },
 
-      // 3AM
-      { level: 'CEM', year: '3AM', subject: 'Mathématiques', title: 'Nombres relatifs, puissances et Pythagore (3AM)', content: 'Produit de deux relatifs : même signe = positif (+), signes différents = négatif (-). Puissances : a^m × a^n = a^(m+n). Théorème de Pythagore (triangle rectangle en A) : BC² = AB² + AC².' },
-      { level: 'CEM', year: '3AM', subject: 'Physique', title: 'Énergie, travail et courant continu (3AM)', content: 'L\'énergie se conserve mais se transforme (électrique, thermique, mécanique). Dans un circuit en série, l\'intensité est la même partout ; en dérivation, les intensités s\'additionnent (loi des nœuds).' },
-      { level: 'CEM', year: '3AM', subject: 'Sciences Naturelles', title: 'Tectonique des plaques et séismes (3AM)', content: 'La surface de la Terre est découpée en plaques lithosphériques mobiles. Leur rapprochement ou éloignement provoque des séismes, des volcans et la formation des chaînes de montagnes.' },
-      { level: 'CEM', year: '3AM', subject: 'Français', title: 'Le fait divers et la voix passive (3AM)', content: 'Le fait divers rapporte un événement réel et insolite en répondant aux questions : Qui ? Quoi ? Où ? Quand ? Comment ? Pourquoi ? Il emploie souvent le passé composé et la voix passive.' },
+      // ==================== 3AM ====================
+      {
+        level: 'CEM', year: '3AM', trimester: 'T1', subject: 'Mathématiques',
+        title: '1. Nombres relatifs et Pythagore',
+        summary: 'Produit : même signe = (+), signes différents = (-). Triangle rectangle en A : BC² = AB² + AC².',
+        schema: `(-) × (-) = (+)\n(+) × (-) = (-)\n\nB ─┐\n   │\\  BC² = AB² + AC²\nA ─┴─ C`,
+        quiz: [
+          { q: '(-3) × (-5) =', options: ['-15', '+15', '-8'], answer: 1 }
+        ]
+      },
+      {
+        level: 'CEM', year: '3AM', trimester: 'T1', subject: 'Sciences Naturelles',
+        title: '1. Les séismes et leur origine',
+        summary: 'Rupture de roches en profondeur au foyer (faille), provoquant des ondes sismiques jusqu\'à l\'épicentre en surface.',
+        schema: `Épicentre (surface)\n    ▲\n────┼──── Sol\n    ● Foyer (profondeur)`,
+        quiz: [
+          { q: 'Où les dégâts sont-ils les plus forts ?', options: ['À l\'épicentre', 'Loin de la faille', 'Au pôle Nord'], answer: 0 }
+        ]
+      },
 
-      // 4AM
-      { level: 'CEM', year: '4AM', subject: 'Mathématiques', title: 'Développement, Factorisation et PGCD (4AM)', content: 'Développer : k(a+b) = ka+kb. Identités remarquables : (a+b)² = a²+2ab+b², (a-b)² = a²-2ab+b², (a-b)(a+b) = a²-b². Le PGCD (algorithme d\'Euclide) sert à rendre une fraction irréductible.' },
-      { level: 'CEM', year: '4AM', subject: 'Physique', title: 'Loi d\'Ohm, ions et forces (4AM)', content: 'Loi d\'Ohm : U = R × I (U en V, R en Ω, I en A). Un atome neutre qui gagne des électrons devient un anion (-), s\'il en perd un cation (+). Un corps en équilibre à deux forces a des forces de même intensité, même droite d\'action et sens opposés.' },
-      { level: 'CEM', year: '4AM', subject: 'Sciences Naturelles', title: 'Digestion, immunité et génétique (4AM)', content: 'Les enzymes transforment les aliments en nutriments absorbés par les villosités intestinales. L\'immunité protège le corps grâce aux globules blancs. L\'information génétique est portée par les chromosomes dans le noyau.' },
-      { level: 'CEM', year: '4AM', subject: 'Français', title: 'Le texte argumentatif (4AM)', content: 'Il défend une thèse avec des arguments et des exemples reliés par des connecteurs logiques : d\'abord, ensuite, car, donc, c\'est pourquoi, cependant. Les verbes d\'opinion introduisent le point de vue.' },
-      { level: 'CEM', year: '4AM', subject: 'Histoire-Géographie', title: 'La Révolution algérienne 1954-1962 (4AM)', content: 'Déclenchée le 1er novembre 1954 par le FLN/ALN. Dates clés : Congrès de la Soummam (20 août 1956), grève des 8 jours (1957), manifestations du 11 décembre 1960, Accords d\'Évian (18 mars 1962) et Indépendance le 5 juillet 1962.' },
+      // ==================== 4AM (BEM) ====================
+      {
+        level: 'CEM', year: '4AM', trimester: 'T1', subject: 'Mathématiques',
+        title: '1. Développement, factorisation et PGCD',
+        summary: '(a+b)² = a²+2ab+b² | (a-b)² = a²-2ab+b² | (a-b)(a+b) = a²-b². Le PGCD (Euclide) simplifie une fraction.',
+        schema: `Développer : k(a+b) ──► ka + kb\nFactoriser : ka + kb ──► k(a+b)`,
+        quiz: [
+          { q: 'Forme développée de (x + 3)² :', options: ['x² + 9', 'x² + 6x + 9', 'x² + 3x + 9'], answer: 1 }
+        ]
+      },
+      {
+        level: 'CEM', year: '4AM', trimester: 'T1', subject: 'Physique',
+        title: '1. Loi d\'Ohm (BEM)',
+        summary: 'La tension U (V) aux bornes d\'un conducteur ohmique vaut U = R × I (R en Ω, I en A).',
+        schema: `U = R × I   |   R = U ÷ I   |   I = U ÷ R`,
+        quiz: [
+          { q: 'Si R = 10 Ω et I = 2 A, U =', options: ['5 V', '12 V', '20 V'], answer: 2 }
+        ]
+      },
+      {
+        level: 'CEM', year: '4AM', trimester: 'T2', subject: 'Sciences Naturelles',
+        title: '1. Digestion et absorption intestinale',
+        summary: 'Les enzymes découpent les aliments en nutriments (glucose, acides aminés) absorbés par les villosités intestinales vers le sang.',
+        schema: `Aliments ──(enzymes)──► Nutriments ──(villosités)──► Sang`,
+        quiz: [
+          { q: 'Où a lieu l\'absorption des nutriments ?', options: ['Estomac', 'Villosités intestinales', 'Bouche'], answer: 1 }
+        ]
+      },
+      {
+        level: 'CEM', year: '4AM', trimester: 'T3', subject: 'Histoire-Géographie',
+        title: '1. La Révolution algérienne (1954–1962)',
+        summary: 'Déclenchée le 1er novembre 1954. Congrès de la Soummam (20 août 1956), Accords d\'Évian (18 mars 1962), Indépendance le 5 juillet 1962.',
+        schema: `1954 ──► 1956 (Soummam) ──► 1962 (Évian & Indépendance)`,
+        quiz: [
+          { q: 'Année du Congrès de la Soummam :', options: ['1954', '1956', '1962'], answer: 1 }
+        ]
+      },
 
-      // 1AS
-      { level: 'Lycée', year: '1AS', subject: 'Mathématiques', title: 'Ensembles de nombres et fonctions (1AS)', content: 'Ensembles : ℕ ⊂ ℤ ⊂ 𝔻 ⊂ ℚ ⊂ ℝ. Pour étudier f, on détermine son domaine de définition, son sens de variation et sa parité (paire : f(-x)=f(x), impaire : f(-x)=-f(x)).' },
-      { level: 'Lycée', year: '1AS', subject: 'Physique', title: 'Structure de l\'atome et tableau périodique (1AS)', content: 'Symbole A_Z X (Z = protons/électrons, A = nucléons). Répartition électronique : K(2), L(8), M(8). Les éléments d\'une même colonne ont le même nombre d\'électrons sur la couche externe.' },
-      { level: 'Lycée', year: '1AS', subject: 'Sciences Naturelles', title: 'La mitose et la croissance (1AS)', content: 'La mitose est une division cellulaire conforme : une cellule mère donne deux cellules filles génétiquement identiques. Les 4 phases : Prophase, Métaphase, Anaphase et Télophase.' },
-      { level: 'Lycée', year: '1AS', subject: 'Français', title: 'La vulgarisation scientifique (1AS)', content: 'Utilise des procédés explicatifs (définition, illustration, reformulation, comparaison) et un lexique spécialisé. Privilégie la neutralité et la tournure impersonnelle.' },
+      // ==================== 1AS ====================
+      {
+        level: 'Lycée', year: '1AS', trimester: 'T1', subject: 'Physique',
+        title: '1. Structure de l\'atome',
+        summary: 'Symbole A_Z X (Z = protons/électrons, A = nucléons). Couches électroniques : K(2), L(8), M(8).',
+        schema: `( Noyau ) ── K(2) ── L(8) ── M(8)`,
+        quiz: [
+          { q: 'Max électrons sur la couche K :', options: ['2', '8', '18'], answer: 0 }
+        ]
+      },
+      {
+        level: 'Lycée', year: '1AS', trimester: 'T1', subject: 'Sciences Naturelles',
+        title: '1. La mitose',
+        summary: 'Division cellulaire conforme donnant 2 cellules filles identiques en 4 phases : Prophase, Métaphase, Anaphase, Télophase.',
+        schema: `Prophase → Métaphase → Anaphase → Télophase`,
+        quiz: [
+          { q: '2e phase de la mitose :', options: ['Prophase', 'Métaphase', 'Télophase'], answer: 1 }
+        ]
+      },
 
-      // 2AS
-      { level: 'Lycée', year: '2AS', subject: 'Mathématiques', title: 'Dérivation et étude de fonctions (2AS)', content: 'Équation de la tangente en x0 : y = f\'(x0)(x - x0) + f(x0). Si f\'(x) > 0, f est strictement croissante ; si f\'(x) < 0, f est strictement décroissante.' },
-      { level: 'Lycée', year: '2AS', subject: 'Physique', title: 'Travail, énergie cinétique et potentielle (2AS)', content: 'Travail : W = F · AB · cos(α). Énergie cinétique : Ec = ½ m·v². Énergie potentielle de pesanteur : Epp = m·g·h. Sans frottements, Em = Ec + Epp se conserve.' },
-      { level: 'Lycée', year: '2AS', subject: 'Sciences Naturelles', title: 'La régulation de la glycémie (2AS)', content: 'Glycémie normale ≈ 1 g/L. Hyperglycémie : le pancréas sécrète l\'insuline (stockage en glycogène). Hypoglycémie : il sécrète le glucagon.' },
-      { level: 'Lycée', year: '2AS', subject: 'Français', title: 'Le plaidoyer et le réquisitoire (2AS)', content: 'Le plaidoyer défend une cause avec un lexique mélioratif. Le réquisitoire critique ou accuse avec un lexique péjoratif. L\'auteur s\'implique grâce aux modalisateurs.' },
+      // ==================== 2AS ====================
+      {
+        level: 'Lycée', year: '2AS', trimester: 'T1', subject: 'Mathématiques',
+        title: '1. Dérivation et variations',
+        summary: 'Tangente en x0 : y = f\'(x0)(x - x0) + f(x0). Si f\'(x) > 0, f est croissante ; si f\'(x) < 0, f est décroissante.',
+        schema: `f'(x) > 0  ⇒  f croissante (↗)\nf'(x) < 0  ⇒  f décroissante (↘)`,
+        quiz: [
+          { q: 'Si f\'(x) > 0, alors f est :', options: ['Décroissante', 'Croissante', 'Constante'], answer: 1 }
+        ]
+      },
+      {
+        level: 'Lycée', year: '2AS', trimester: 'T1', subject: 'Sciences Naturelles',
+        title: '1. Régulation de la glycémie',
+        summary: 'Glycémie normale ≈ 1 g/L. Le pancréas sécrète l\'insuline (hypoglycémiante) ou le glucagon (hyperglycémiant).',
+        schema: `Glycémie > 1 g/L → INSULINE (stockage)\nGlycémie < 1 g/L → GLUCAGON (libération)`,
+        quiz: [
+          { q: 'Hormone qui baisse la glycémie :', options: ['Glucagon', 'Insuline', 'Adrénaline'], answer: 1 }
+        ]
+      },
 
-      // 3AS (BAC)
-      { level: 'Lycée', year: '3AS', subject: 'Mathématiques', title: 'Exponentielles, logarithmes et suites (BAC)', content: 'exp(0)=1, (e^x)\' = e^x. ln(1)=0, (ln x)\' = 1/x, ln(ab) = ln a + ln b. Suite arithmétique : u_n = u_0 + n·r ; géométrique : u_n = u_0 · q^n.' },
-      { level: 'Lycée', year: '3AS', subject: 'Physique', title: 'Circuits RC/RL et lois de Newton (BAC)', content: 'Circuit RC : constante de temps τ = R·C, uc(t) = E(1 - e^(-t/τ)). Deuxième loi de Newton : ΣF_ext = m·a_G.' },
-      { level: 'Lycée', year: '3AS', subject: 'Sciences Naturelles', title: 'Synthèse des protéines (BAC)', content: '2 étapes : 1) Transcription dans le noyau (ADN → ARNm par l\'ARN polymérase). 2) Traduction dans le cytoplasme par les ribosomes (ARNm → acides aminés).' },
-      { level: 'Lycée', year: '3AS', subject: 'Philosophie', title: 'La méthode dialectique (BAC)', content: 'Pour un sujet ouvert ("Peut-on... ?") : Introduction (problématique), Thèse + arguments, Antithèse + limites, Synthèse, Conclusion.' },
-      { level: 'Lycée', year: '3AS', subject: 'Histoire-Géographie', title: 'La Guerre froide (BAC)', content: 'Deux blocs après 1945 : Ouest (USA, OTAN) et Est (URSS, Pacte de Varsovie). Crises : Berlin, Corée, Cuba (1962). Fin : chute du mur de Berlin (1989) et dissolution de l\'URSS (1991).' }
-    ];
-
-    // ==================== DONNÉES : QUIZ ====================
-    const quizData = [
-      // 1AM
-      { level: 'CEM', year: '1AM', subject: 'Maths', q: 'Combien vaut 4,5 × 100 ?', options: ['45', '450', '4500'], answer: 1 },
-      { level: 'CEM', year: '1AM', subject: 'Physique', q: 'Dans quel cas le courant électrique circule-t-il ?', options: ['Circuit ouvert', 'Circuit fermé', 'Sans générateur'], answer: 1 },
-      { level: 'CEM', year: '1AM', subject: 'Sciences', q: 'De quoi une plante verte a-t-elle besoin pour la photosynthèse ?', options: ['Lumière, eau et CO2', 'Sucre uniquement', 'Obscurité'], answer: 0 },
-      // 2AM
-      { level: 'CEM', year: '2AM', subject: 'Maths', q: 'Combien vaut 2 + 3 × 4 ?', options: ['20', '14', '24'], answer: 1 },
-      { level: 'CEM', year: '2AM', subject: 'Physique', q: 'La fusion de la glace est une transformation :', options: ['Chimique', 'Physique', 'Impossible'], answer: 1 },
-      { level: 'CEM', year: '2AM', subject: 'Sciences', q: 'Dans une chaîne alimentaire, les plantes vertes sont des :', options: ['Producteurs', 'Décomposeurs', 'Carnivores'], answer: 0 },
-      // 3AM
-      { level: 'CEM', year: '3AM', subject: 'Maths', q: 'Quel est le résultat de (-3) × (-5) ?', options: ['-15', '+15', '-8'], answer: 1 },
-      { level: 'CEM', year: '3AM', subject: 'Physique', q: 'Dans un circuit en série, l\'intensité du courant est :', options: ['Nulle', 'La même partout', 'Différente partout'], answer: 1 },
-      { level: 'CEM', year: '3AM', subject: 'Sciences', q: 'Qu\'est-ce qui provoque la majorité des séismes ?', options: ['Le vent', 'Le mouvement des plaques tectoniques', 'La pluie'], answer: 1 },
-      // 4AM
-      { level: 'CEM', year: '4AM', subject: 'Maths', q: 'Quelle est la forme développée de (x + 3)² ?', options: ['x² + 9', 'x² + 6x + 9', 'x² + 3x + 9'], answer: 1 },
-      { level: 'CEM', year: '4AM', subject: 'Physique', q: 'Quelle formule exprime la loi d\'Ohm ?', options: ['U = R / I', 'U = R × I', 'I = R × U'], 
+      // ==================== 3AS (BAC) ====================
+      {
+        level: 'Lycée', year: '3AS', trimester: 'T1', subject: 'Mathématiques',
+        title: '1. Exponentielles et Logarithmes (BAC)',
+        summary: '(e^x)\' = e^x, exp(0)=1. (ln x)\' = 1/x, ln(1)=0, ln(ab) = ln a + ln b.',
+        schema: `exp(0) = 1  |  (e^x)' = e^x\nln(1)  = 0  |  (ln x)' = 1/x`,
+        quiz: [
+          { q: 'Dérivée de ln(x) pour x > 0 :', options: ['e^x', '1/x', 'x'], answer: 1 }
+        ]
+      },
+      {
+              
